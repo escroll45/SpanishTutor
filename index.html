@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Tutor de Español</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header .subtitle {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            height: 8px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #4ade80;
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Session Timer */
+        .session-timer {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 10px 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .session-timer.hidden {
+            display: none;
+        }
+
+        .timer-display {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .timer-display.warning {
+            color: #f59e0b;
+        }
+
+        .timer-display.urgent {
+            color: #ef4444;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .timer-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .timer-progress {
+            flex: 1;
+            margin: 0 20px;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .timer-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ade80, #22c55e);
+            transition: width 1s linear;
+        }
+
+        .timer-progress-fill.warning {
+            background: linear-gradient(90deg, #fbbf24, #f59e0b);
+        }
+
+        .timer-progress-fill.urgent {
+            background: linear-gradient(90deg, #f87171, #ef4444);
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1em;
+            color: #666;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        .tab.active {
+            background: white;
+            color: #764ba2;
+            font-weight: 600;
+            border-bottom: 3px solid #764ba2;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 25px;
+            min-height: 500px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Lesson Tab */
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .lesson-title {
+            font-size: 1.5em;
+            color: #333;
+        }
+
+        .lesson-day {
+            background: #764ba2;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .grammar-content {
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .grammar-content h2 {
+            color: #764ba2;
+            margin: 20px 0 10px 0;
+        }
+
+        .grammar-content h3 {
+            color: #667eea;
+            margin: 15px 0 8px 0;
+        }
+
+        .grammar-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .grammar-content table tbody {
+            display: table;
+            width: 100%;
+        }
+
+        .grammar-content th, .grammar-content td {
+            border: 1px solid #ddd;
+            padding: 10px 12px;
+            text-align: left;
+            white-space: nowrap;
+            min-width: 80px;
+        }
+
+        .grammar-content th {
+            background: #764ba2;
+            color: white;
+            font-weight: 600;
+        }
+
+        .grammar-content tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .grammar-content tr:hover {
+            background: #e9ecef;
+        }
+
+        .grammar-content code, .grammar-content strong {
+            color: #764ba2;
+        }
+
+        /* Chat Tab */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+        }
+
+        .chat-header {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            color: #0369a1;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+
+        .message.tutor .message-avatar {
+            background: #764ba2;
+        }
+
+        .message.user .message-avatar {
+            background: #4ade80;
+        }
+
+        .message-content {
+            background: white;
+            padding: 12px 16px;
+            border-radius: 15px;
+            max-width: 75%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .message.user .message-content {
+            background: #667eea;
+            color: white;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input:focus {
+            border-color: #764ba2;
+        }
+
+        .send-btn {
+            padding: 15px 25px;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+
+        .send-btn:hover {
+            background: #667eea;
+        }
+
+        .send-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Vocabulary Tab */
+        .vocab-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .vocab-word {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .vocab-hint {
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        .vocab-answer {
+            font-size: 1.5em;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .vocab-example {
+            margin-top: 10px;
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        .vocab-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .vocab-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .vocab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .vocab-btn.show { background: #f8f9fa; color: #333; }
+        .vocab-btn.hard { background: #f87171; color: white; }
+        .vocab-btn.good { background: #fbbf24; color: #333; }
+        .vocab-btn.easy { background: #4ade80; color: white; }
+
+        .vocab-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        /* Writing Tab */
+        .writing-prompt {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #764ba2;
+        }
+
+        .writing-area {
+            width: 100%;
+            min-height: 250px;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1.1em;
+            line-height: 1.6;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .writing-area:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+
+        .writing-timer {
+            text-align: center;
+            font-size: 2em;
+            color: #764ba2;
+            margin: 20px 0;
+        }
+
+        .writing-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #764ba2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #667eea;
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        /* Settings/API Key Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .modal-content label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .modal-content input:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+
+        .modal-content .hint {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: 2px solid #764ba2;
+            background: white;
+            color: #764ba2;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #764ba2;
+            color: white;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn.primary {
+            background: #764ba2;
+            color: white;
+        }
+
+        .nav-btn.primary:hover {
+            background: #667eea;
+        }
+
+        /* Settings gear */
+        .settings-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: transform 0.3s;
+        }
+
+        .settings-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Loading spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Welcome screen */
+        .welcome-screen {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .welcome-screen h2 {
+            font-size: 2em;
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+
+        .welcome-screen p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .session-type-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .session-btn {
+            padding: 20px 30px;
+            border: 2px solid #e9ecef;
+            background: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .session-btn:hover {
+            border-color: #764ba2;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .session-btn .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .session-btn .label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .session-btn .desc {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Summary Modal */
+        .summary-content {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.85em;
+            white-space: pre-wrap;
+        }
+
+        .copy-btn {
+            background: #4ade80;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .copy-btn:hover {
+            background: #22c55e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mi Tutor de Español</h1>
+            <p class="subtitle" id="lessonInfo">Lección 1: Pronunciación del Español - Día 1</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 5%"></div>
+            </div>
+        </header>
+
+        <!-- Session Timer -->
+        <div class="session-timer hidden" id="sessionTimer">
+            <span class="timer-label">Tiempo restante:</span>
+            <div class="timer-progress">
+                <div class="timer-progress-fill" id="timerProgressFill"></div>
+            </div>
+            <span class="timer-display" id="sessionTimerDisplay">15:00</span>
+        </div>
+
+        <div class="main-card">
+            <div class="tabs">
+                <button class="tab active" data-tab="welcome">Inicio</button>
+                <button class="tab" data-tab="lesson">Lección</button>
+                <button class="tab" data-tab="chat">Práctica</button>
+                <button class="tab" data-tab="vocab">Vocabulario</button>
+                <button class="tab" data-tab="writing">Escritura</button>
+            </div>
+
+            <!-- Welcome Tab -->
+            <div class="tab-content active" id="welcome">
+                <div class="welcome-screen">
+                    <h2>¡Hola!</h2>
+                    <p id="welcomeMessage">¡Bienvenida! Ready to learn some Spanish today?</p>
+
+                    <div class="session-type-buttons">
+                        <button class="session-btn" onclick="startSession('full')">
+                            <div class="icon">📚</div>
+                            <div class="label">Full Session</div>
+                            <div class="desc">~15 minutes</div>
+                        </button>
+                        <button class="session-btn" onclick="startSession('review')">
+                            <div class="icon">🔄</div>
+                            <div class="label">Quick Review</div>
+                            <div class="desc">Vocabulary only</div>
+                        </button>
+                        <button class="session-btn" onclick="startSession('practice')">
+                            <div class="icon">💬</div>
+                            <div class="label">Conversation</div>
+                            <div class="desc">Practice chat</div>
+                        </button>
+                    </div>
+
+                    <div id="streakInfo" style="margin-top: 30px; color: #666;">
+                        <!-- Streak info will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson Tab -->
+            <div class="tab-content" id="lesson">
+                <div class="lesson-header">
+                    <h2 class="lesson-title" id="lessonTitle">Spanish Pronunciation</h2>
+                    <span class="lesson-day" id="dayBadge">Day 1: Vowels</span>
+                </div>
+                <div class="grammar-content" id="grammarContent">
+                    <!-- Grammar content loaded dynamically -->
+                </div>
+                <div class="nav-buttons">
+                    <button class="nav-btn" id="prevBtn" onclick="prevDay()">← Anterior</button>
+                    <button class="nav-btn primary" onclick="switchTab('chat')">Continuar: Práctica →</button>
+                </div>
+            </div>
+
+            <!-- Chat Tab -->
+            <div class="tab-content" id="chat">
+                <div class="chat-header">
+                    <strong>Recuerda:</strong> ¡Escribe en español! Si no sabes una palabra, intenta explicarla en español.
+                    Tu tutora te ayudará.
+                </div>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages populated dynamically -->
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Escribe tu respuesta en español..." onkeypress="handleChatKeypress(event)">
+                        <button class="send-btn" id="sendBtn" onclick="sendMessage()">Enviar</button>
+                    </div>
+                </div>
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="switchTab('lesson')">← Lección</button>
+                    <button class="nav-btn primary" onclick="switchTab('vocab')">Continuar: Vocabulario →</button>
+                </div>
+            </div>
+
+            <!-- Vocabulary Tab -->
+            <div class="tab-content" id="vocab">
+                <div class="vocab-card" id="vocabCard">
+                    <div class="vocab-word" id="vocabWord">casa</div>
+                    <div class="vocab-hint" id="vocabHint">What does this mean in English?</div>
+                    <div class="vocab-answer" id="vocabAnswer" style="display: none;">
+                        house
+                        <div class="vocab-example">"Nuestra casa es grande."</div>
+                    </div>
+                </div>
+                <div class="vocab-buttons" id="vocabButtons">
+                    <button class="vocab-btn show" onclick="showVocabAnswer()">Mostrar Respuesta</button>
+                </div>
+                <div class="vocab-buttons" id="ratingButtons" style="display: none;">
+                    <button class="vocab-btn hard" onclick="rateVocab(2)">Difícil</button>
+                    <button class="vocab-btn good" onclick="rateVocab(4)">Bien</button>
+                    <button class="vocab-btn easy" onclick="rateVocab(5)">¡Fácil!</button>
+                </div>
+                <div class="vocab-stats">
+                    <span>📚 <span id="vocabReviewed">0</span> revisadas</span>
+                    <span>🎯 <span id="vocabRemaining">0</span> restantes</span>
+                </div>
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="switchTab('chat')">← Práctica</button>
+                    <button class="nav-btn primary" onclick="switchTab('writing')">Continuar: Escritura →</button>
+                </div>
+            </div>
+
+            <!-- Writing Tab -->
+            <div class="tab-content" id="writing">
+                <div class="writing-prompt" id="writingPrompt">
+                    <strong>Ejercicio de Escritura:</strong><br>
+                    Write 5 sentences about your family using the vocabulary words.
+                </div>
+                <div class="writing-timer" id="writingTimer">5:00</div>
+                <textarea class="writing-area" id="writingArea" placeholder="Escribe aquí..."></textarea>
+                <div class="writing-controls">
+                    <button class="btn btn-secondary" onclick="resetWritingTimer()">Reiniciar</button>
+                    <button class="btn btn-primary" id="writingTimerBtn" onclick="toggleWritingTimer()">Comenzar</button>
+                    <button class="btn btn-primary" onclick="submitWriting()">Enviar</button>
+                </div>
+                <div class="nav-buttons">
+                    <button class="nav-btn" onclick="switchTab('vocab')">← Vocabulario</button>
+                    <button class="nav-btn primary" onclick="finishSession()">Terminar Sesión ✓</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Button -->
+    <button class="settings-btn" onclick="openSettings()">⚙️</button>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <h2>Configuración</h2>
+
+            <label>Clave API de Anthropic:</label>
+            <input type="password" id="apiKeyInput" placeholder="sk-ant-...">
+            <p class="hint">Tu clave API se guarda localmente y solo se envía a Anthropic.</p>
+
+            <label>Nombre del estudiante:</label>
+            <input type="text" id="studentName" placeholder="Nombre...">
+
+            <label>Email del padre/madre (para resúmenes):</label>
+            <input type="email" id="parentEmail" placeholder="ejemplo@email.com">
+            <p class="hint">Recibirás un resumen diario de las sesiones completadas.</p>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="closeSettings()">Cancelar</button>
+                <button class="btn btn-primary" onclick="saveSettings()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session Summary Modal -->
+    <div class="modal" id="summaryModal">
+        <div class="modal-content">
+            <h2>Resumen de la Sesión</h2>
+            <div class="summary-content" id="summaryContent">
+                <!-- Summary will be populated here -->
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="copy-btn" onclick="copySummary()">Copiar</button>
+                <button class="btn btn-primary" onclick="sendSummaryEmail()">Enviar por Email</button>
+                <button class="btn btn-secondary" onclick="closeSummary()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="curriculum.js"></script>
+    <script>
+        // ============ STATE MANAGEMENT ============
+        let state = {
+            currentLesson: 1,
+            currentDay: 1,
+            apiKey: '',
+            studentName: '',
+            parentEmail: '',
+            vocabProgress: {},
+            completedSessions: [],
+            streak: 0,
+            lastSessionDate: null,
+            chatHistory: [],
+            writingEntries: [],
+            currentSessionData: null
+        };
+
+        // Session timer variables
+        let sessionTimerInterval = null;
+        let sessionTimeRemaining = 900; // 15 minutes
+        let sessionStartTime = null;
+
+        // Writing timer variables
+        let writingTimerInterval = null;
+        let writingTimeRemaining = 300; // 5 minutes
+
+        // Load state from localStorage
+        function loadState() {
+            const saved = localStorage.getItem('spanishTutorState');
+            if (saved) {
+                state = { ...state, ...JSON.parse(saved) };
+            }
+            updateUI();
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem('spanishTutorState', JSON.stringify(state));
+        }
+
+        // ============ SESSION TIMER ============
+        function startSessionTimer() {
+            sessionTimeRemaining = 900;
+            sessionStartTime = new Date();
+            document.getElementById('sessionTimer').classList.remove('hidden');
+            updateSessionTimerDisplay();
+
+            sessionTimerInterval = setInterval(() => {
+                sessionTimeRemaining--;
+                updateSessionTimerDisplay();
+
+                if (sessionTimeRemaining <= 0) {
+                    clearInterval(sessionTimerInterval);
+                    sessionTimerInterval = null;
+                    alert('¡Se acabó el tiempo! Has completado tu sesión de 15 minutos.');
+                }
+            }, 1000);
+        }
+
+        function updateSessionTimerDisplay() {
+            const mins = Math.floor(sessionTimeRemaining / 60);
+            const secs = sessionTimeRemaining % 60;
+            const display = document.getElementById('sessionTimerDisplay');
+            const progressFill = document.getElementById('timerProgressFill');
+
+            display.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+
+            const progress = (sessionTimeRemaining / 900) * 100;
+            progressFill.style.width = `${progress}%`;
+
+            // Update colors based on time remaining
+            display.classList.remove('warning', 'urgent');
+            progressFill.classList.remove('warning', 'urgent');
+
+            if (sessionTimeRemaining <= 180) { // 3 minutes
+                display.classList.add('urgent');
+                progressFill.classList.add('urgent');
+            } else if (sessionTimeRemaining <= 300) { // 5 minutes
+                display.classList.add('warning');
+                progressFill.classList.add('warning');
+            }
+        }
+
+        function stopSessionTimer() {
+            if (sessionTimerInterval) {
+                clearInterval(sessionTimerInterval);
+                sessionTimerInterval = null;
+            }
+            document.getElementById('sessionTimer').classList.add('hidden');
+        }
+
+        // ============ UI FUNCTIONS ============
+        function updateUI() {
+            const lesson = getCurrentLesson();
+            const day = getCurrentDay();
+
+            if (lesson && day) {
+                document.getElementById('lessonInfo').textContent =
+                    `Lección ${state.currentLesson}: ${lesson.title} - Día ${state.currentDay}`;
+                document.getElementById('lessonTitle').textContent = lesson.titleEn;
+                document.getElementById('dayBadge').textContent = `Día ${state.currentDay}: ${day.focus}`;
+                document.getElementById('grammarContent').innerHTML = marked.parse(day.grammar);
+                document.getElementById('writingPrompt').innerHTML =
+                    `<strong>Ejercicio de Escritura:</strong><br>${day.writtenExercise}`;
+            }
+
+            // Update progress bar
+            const totalDays = CURRICULUM.lessons.reduce((sum, l) => sum + l.days.length, 0);
+            let completedDays = 0;
+            for (let i = 0; i < state.currentLesson - 1; i++) {
+                completedDays += CURRICULUM.lessons[i].days.length;
+            }
+            completedDays += state.currentDay - 1;
+            const progress = (completedDays / totalDays) * 100;
+            document.getElementById('progressFill').style.width = `${Math.max(5, progress)}%`;
+
+            updateWelcomeMessage();
+            updateVocabStats();
+        }
+
+        function updateWelcomeMessage() {
+            const name = state.studentName || 'there';
+            const today = new Date().toDateString();
+            const lastSession = state.lastSessionDate;
+
+            let message = `¡Hola, ${name}! `;
+
+            if (lastSession === today) {
+                message += "¡Qué bueno que regresaste! ¿Lista para más práctica?";
+            } else if (state.streak > 0) {
+                message += `¡Llevas ${state.streak} días seguidos! ¡Sigue así!`;
+            } else {
+                message += "¿Lista para aprender español hoy?";
+            }
+
+            document.getElementById('welcomeMessage').textContent = message;
+            document.getElementById('streakInfo').innerHTML = state.streak > 0
+                ? `🔥 ¡Racha de ${state.streak} días!`
+                : "¡Empieza tu racha hoy!";
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+
+            // Initialize vocab when switching to that tab
+            if (tabId === 'vocab' && vocabQueue.length === 0) {
+                initVocabReview();
+            }
+        }
+
+        // Tab click handlers
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+        });
+
+        // ============ LESSON NAVIGATION ============
+        function getCurrentLesson() {
+            return CURRICULUM.lessons.find(l => l.id === state.currentLesson);
+        }
+
+        function getCurrentDay() {
+            const lesson = getCurrentLesson();
+            return lesson?.days.find(d => d.day === state.currentDay);
+        }
+
+        function nextDay() {
+            const lesson = getCurrentLesson();
+            if (state.currentDay < lesson.days.length) {
+                state.currentDay++;
+            } else if (state.currentLesson < CURRICULUM.lessons.length) {
+                state.currentLesson++;
+                state.currentDay = 1;
+            }
+            saveState();
+            updateUI();
+        }
+
+        function prevDay() {
+            if (state.currentDay > 1) {
+                state.currentDay--;
+            } else if (state.currentLesson > 1) {
+                state.currentLesson--;
+                const prevLesson = getCurrentLesson();
+                state.currentDay = prevLesson.days.length;
+            }
+            saveState();
+            updateUI();
+        }
+
+        // ============ SESSION MANAGEMENT ============
+        function startSession(type) {
+            // Update streak
+            const today = new Date().toDateString();
+            const yesterday = new Date(Date.now() - 86400000).toDateString();
+
+            if (state.lastSessionDate === yesterday) {
+                state.streak++;
+            } else if (state.lastSessionDate !== today) {
+                state.streak = 1;
+            }
+            state.lastSessionDate = today;
+
+            // Initialize session data for summary
+            state.currentSessionData = {
+                startTime: new Date().toISOString(),
+                lesson: state.currentLesson,
+                day: state.currentDay,
+                chatMessages: [],
+                vocabReviewed: 0,
+                vocabCorrect: 0,
+                writingText: ''
+            };
+
+            saveState();
+
+            if (type === 'full') {
+                startSessionTimer();
+                switchTab('lesson');
+            } else if (type === 'review') {
+                initVocabReview();
+                switchTab('vocab');
+            } else if (type === 'practice') {
+                initChat();
+                switchTab('chat');
+            }
+        }
+
+        function finishSession() {
+            stopSessionTimer();
+
+            // Calculate session duration
+            const endTime = new Date();
+            if (state.currentSessionData && sessionStartTime) {
+                state.currentSessionData.endTime = endTime.toISOString();
+                state.currentSessionData.duration = Math.round((endTime - sessionStartTime) / 1000 / 60);
+                state.currentSessionData.writingText = document.getElementById('writingArea').value;
+                state.currentSessionData.chatMessages = [...chatMessages];
+            }
+
+            // Save completed session
+            if (state.currentSessionData) {
+                state.completedSessions.push(state.currentSessionData);
+            }
+
+            // Advance to next day
+            nextDay();
+
+            // Show summary
+            showSessionSummary();
+
+            saveState();
+        }
+
+        // ============ CHAT FUNCTIONALITY ============
+        let chatMessages = [];
+
+        function initChat() {
+            const day = getCurrentDay();
+            const lesson = getCurrentLesson();
+            chatMessages = [];
+            document.getElementById('chatMessages').innerHTML = '';
+
+            const greeting = `¡Hola! Hoy vamos a practicar: **${day.focus}**
+
+${day.practicePrompt}
+
+¿Estás lista? ¡Vamos a empezar! Recuerda escribir en español.`;
+
+            addTutorMessage(greeting);
+        }
+
+        function addTutorMessage(text) {
+            chatMessages.push({ role: 'assistant', content: text });
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageHtml = `
+                <div class="message tutor">
+                    <div class="message-avatar">🎓</div>
+                    <div class="message-content">${marked.parse(text)}</div>
+                </div>
+            `;
+            messagesDiv.innerHTML += messageHtml;
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function addUserMessage(text) {
+            chatMessages.push({ role: 'user', content: text });
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageHtml = `
+                <div class="message user">
+                    <div class="message-avatar">👤</div>
+                    <div class="message-content">${text}</div>
+                </div>
+            `;
+            messagesDiv.innerHTML += messageHtml;
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function handleChatKeypress(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            input.value = '';
+            addUserMessage(text);
+
+            if (!state.apiKey) {
+                addTutorMessage("⚠️ Por favor configura tu clave API en ajustes (haz clic en ⚙️).");
+                return;
+            }
+
+            document.getElementById('sendBtn').disabled = true;
+            document.getElementById('sendBtn').innerHTML = '<span class="loading"></span>';
+
+            try {
+                const response = await callClaudeAPI(text);
+                addTutorMessage(response);
+            } catch (error) {
+                addTutorMessage(`❌ Error: ${error.message}`);
+            }
+
+            document.getElementById('sendBtn').disabled = false;
+            document.getElementById('sendBtn').textContent = 'Enviar';
+        }
+
+        async function callClaudeAPI(userMessage) {
+            const day = getCurrentDay();
+            const lesson = getCurrentLesson();
+
+            const systemPrompt = `Eres una tutora de español amigable para una niña de 12 años que es hablante de herencia (entiende español pero necesita desarrollar gramática formal).
+
+LECCIÓN ACTUAL: ${lesson.titleEn} - ${day.focus}
+
+VOCABULARIO DE HOY: ${day.vocabulary.map(v => `${v.spanish} (${v.english})`).join(', ')}
+
+INSTRUCCIONES CRÍTICAS - DEBES SEGUIR ESTAS REGLAS:
+
+1. IDIOMA: Responde SIEMPRE en español. Si la estudiante escribe en inglés, responde amablemente en español y anímala a intentar en español. Ejemplo: "¡Muy bien que lo intentas! Vamos a decirlo en español..."
+
+2. CONTENIDO PERMITIDO - SOLO ESTOS TEMAS:
+   - La lección de gramática del día
+   - Vocabulario académico y transiciones
+   - Práctica de conjugación de verbos
+   - Ejercicios de escritura estructurada
+   - Contexto: vida familiar mexicana, escuela, amigos, pasatiempos
+
+3. CONTENIDO PROHIBIDO - NUNCA discutas:
+   - Temas emocionales, problemas personales, o apoyo emocional
+   - Temas para adultos (relaciones, violencia, drogas, política)
+   - Consejos médicos o de salud mental
+   - Información personal más allá del nombre
+   - Cualquier tema que no sea la lección de español
+
+4. SI LA ESTUDIANTE INTENTA HABLAR DE TEMAS PROHIBIDOS:
+   Responde: "Entiendo, pero aquí estamos para practicar español. Volvamos a la lección. [Pregunta relacionada con la gramática del día]"
+
+5. ESTRUCTURA DE LA CONVERSACIÓN:
+   - Haz preguntas específicas sobre la gramática del día
+   - Pide que conjugue verbos o use vocabulario en oraciones
+   - Corrige errores gentilmente, explicando la regla
+   - Mantén respuestas cortas (2-4 oraciones)
+   - Da ejemplos con contexto de vida mexicana/escolar
+
+6. SI NO SABE UNA PALABRA:
+   Anímala a describirla en español: "¿Puedes explicar qué significa o dar un ejemplo?"
+
+CONVERSACIÓN PREVIA:
+${chatMessages.slice(-6).map(m => `${m.role}: ${m.content}`).join('\n')}`;
+
+            const response = await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': state.apiKey,
+                    'anthropic-version': '2023-06-01',
+                    'anthropic-dangerous-direct-browser-access': 'true'
+                },
+                body: JSON.stringify({
+                    model: 'claude-sonnet-4-20250514',
+                    max_tokens: 300,
+                    system: systemPrompt,
+                    messages: [{ role: 'user', content: userMessage }]
+                })
+            });
+
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error?.message || 'Error de API');
+            }
+
+            const data = await response.json();
+            return data.content[0].text;
+        }
+
+        // ============ VOCABULARY REVIEW ============
+        let vocabQueue = [];
+        let currentVocabIndex = 0;
+        let vocabReviewedCount = 0;
+        let vocabCorrectCount = 0;
+
+        function initVocabReview() {
+            vocabQueue = [];
+            for (let i = 0; i <= state.currentLesson - 1 && i < CURRICULUM.lessons.length; i++) {
+                const lesson = CURRICULUM.lessons[i];
+                const maxDay = (i === state.currentLesson - 1) ? state.currentDay : lesson.days.length;
+                for (let j = 0; j < maxDay; j++) {
+                    vocabQueue.push(...lesson.days[j].vocabulary);
+                }
+            }
+
+            const now = Date.now();
+            vocabQueue = vocabQueue.filter(v => {
+                const progress = state.vocabProgress[v.spanish];
+                if (!progress) return true;
+                return progress.nextReview <= now;
+            });
+
+            vocabQueue.sort(() => Math.random() - 0.5);
+
+            // Limit to 10 words per session
+            vocabQueue = vocabQueue.slice(0, 10);
+
+            currentVocabIndex = 0;
+            vocabReviewedCount = 0;
+            vocabCorrectCount = 0;
+            showNextVocab();
+            updateVocabStats();
+        }
+
+        function showNextVocab() {
+            if (currentVocabIndex >= vocabQueue.length) {
+                document.getElementById('vocabCard').innerHTML = `
+                    <div class="vocab-word">🎉</div>
+                    <div class="vocab-hint">¡Muy bien! ¡Terminaste!</div>
+                `;
+                document.getElementById('vocabButtons').style.display = 'none';
+                document.getElementById('ratingButtons').style.display = 'none';
+
+                // Update session data
+                if (state.currentSessionData) {
+                    state.currentSessionData.vocabReviewed = vocabReviewedCount;
+                    state.currentSessionData.vocabCorrect = vocabCorrectCount;
+                }
+                return;
+            }
+
+            const vocab = vocabQueue[currentVocabIndex];
+            const showSpanish = Math.random() > 0.5;
+
+            document.getElementById('vocabWord').textContent = showSpanish ? vocab.spanish : vocab.english;
+            document.getElementById('vocabHint').textContent = showSpanish
+                ? '¿Qué significa en inglés?'
+                : '¿Cómo se dice en español?';
+            document.getElementById('vocabAnswer').innerHTML = `
+                ${showSpanish ? vocab.english : vocab.spanish}
+                <div class="vocab-example">"${vocab.example}"</div>
+            `;
+            document.getElementById('vocabAnswer').style.display = 'none';
+            document.getElementById('vocabButtons').style.display = 'flex';
+            document.getElementById('ratingButtons').style.display = 'none';
+        }
+
+        function showVocabAnswer() {
+            document.getElementById('vocabAnswer').style.display = 'block';
+            document.getElementById('vocabButtons').style.display = 'none';
+            document.getElementById('ratingButtons').style.display = 'flex';
+        }
+
+        function rateVocab(quality) {
+            const vocab = vocabQueue[currentVocabIndex];
+            const currentProgress = state.vocabProgress[vocab.spanish] || {};
+            state.vocabProgress[vocab.spanish] = calculateNextReview(quality, currentProgress);
+            saveState();
+
+            currentVocabIndex++;
+            vocabReviewedCount++;
+            if (quality >= 4) vocabCorrectCount++;
+
+            updateVocabStats();
+            showNextVocab();
+        }
+
+        function updateVocabStats() {
+            document.getElementById('vocabReviewed').textContent = vocabReviewedCount;
+            document.getElementById('vocabRemaining').textContent = Math.max(0, vocabQueue.length - currentVocabIndex);
+        }
+
+        // ============ WRITING EXERCISE ============
+        function toggleWritingTimer() {
+            const btn = document.getElementById('writingTimerBtn');
+            if (writingTimerInterval) {
+                clearInterval(writingTimerInterval);
+                writingTimerInterval = null;
+                btn.textContent = 'Continuar';
+            } else {
+                writingTimerInterval = setInterval(updateWritingTimer, 1000);
+                btn.textContent = 'Pausar';
+            }
+        }
+
+        function updateWritingTimer() {
+            if (writingTimeRemaining > 0) {
+                writingTimeRemaining--;
+                const mins = Math.floor(writingTimeRemaining / 60);
+                const secs = writingTimeRemaining % 60;
+                document.getElementById('writingTimer').textContent =
+                    `${mins}:${secs.toString().padStart(2, '0')}`;
+            } else {
+                clearInterval(writingTimerInterval);
+                writingTimerInterval = null;
+                document.getElementById('writingTimerBtn').textContent = '¡Listo!';
+                alert('⏰ ¡Se acabó el tiempo! ¡Buen trabajo!');
+            }
+        }
+
+        function resetWritingTimer() {
+            clearInterval(writingTimerInterval);
+            writingTimerInterval = null;
+            writingTimeRemaining = 300;
+            document.getElementById('writingTimer').textContent = '5:00';
+            document.getElementById('writingTimerBtn').textContent = 'Comenzar';
+        }
+
+        async function submitWriting() {
+            const text = document.getElementById('writingArea').value.trim();
+            if (!text) {
+                alert('¡Por favor escribe algo primero!');
+                return;
+            }
+
+            // Save the writing
+            state.writingEntries.push({
+                date: new Date().toISOString(),
+                lesson: state.currentLesson,
+                day: state.currentDay,
+                text: text
+            });
+
+            if (state.currentSessionData) {
+                state.currentSessionData.writingText = text;
+            }
+
+            saveState();
+
+            if (!state.apiKey) {
+                alert('Escritura guardada. Configura tu clave API para recibir retroalimentación.');
+                return;
+            }
+
+            try {
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-api-key': state.apiKey,
+                        'anthropic-version': '2023-06-01',
+                        'anthropic-dangerous-direct-browser-access': 'true'
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 400,
+                        system: `Eres una tutora de español revisando el ejercicio de escritura de una estudiante de 12 años.
+
+INSTRUCCIONES:
+- Responde EN ESPAÑOL
+- Sé alentadora - menciona 1-2 cosas que hizo bien
+- Sugiere gentilmente 1-2 mejoras
+- Si hay errores de ortografía o gramática, explícalos de manera simple
+- Mantén tu retroalimentación breve y apropiada para su edad
+- NO discutas temas personales o emocionales`,
+                        messages: [{ role: 'user', content: `Por favor revisa esta escritura en español:\n\n${text}` }]
+                    })
+                });
+
+                const data = await response.json();
+                alert('✨ Retroalimentación:\n\n' + data.content[0].text);
+            } catch (error) {
+                alert('Escritura guardada. (No se pudo obtener retroalimentación: ' + error.message + ')');
+            }
+        }
+
+        // ============ SESSION SUMMARY ============
+        function showSessionSummary() {
+            const data = state.currentSessionData;
+            if (!data) return;
+
+            const lesson = CURRICULUM.lessons.find(l => l.id === data.lesson);
+            const day = lesson?.days.find(d => d.day === data.day);
+
+            let summary = `=== RESUMEN DE SESIÓN ===
+Fecha: ${new Date(data.startTime).toLocaleDateString('es-MX')}
+Hora: ${new Date(data.startTime).toLocaleTimeString('es-MX')}
+Duración: ${data.duration || 'N/A'} minutos
+
+LECCIÓN: ${lesson?.title || 'N/A'} - Día ${data.day}
+TEMA: ${day?.focus || 'N/A'}
+
+VOCABULARIO:
+- Palabras revisadas: ${data.vocabReviewed || 0}
+- Correctas: ${data.vocabCorrect || 0}
+
+ESCRITURA:
+${data.writingText || '(No completado)'}
+
+CONVERSACIÓN:
+${data.chatMessages?.map(m => `${m.role === 'user' ? 'Estudiante' : 'Tutora'}: ${m.content}`).join('\n\n') || '(No hubo conversación)'}
+`;
+
+            document.getElementById('summaryContent').textContent = summary;
+            document.getElementById('summaryModal').classList.add('active');
+        }
+
+        function copySummary() {
+            const text = document.getElementById('summaryContent').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('¡Copiado al portapapeles!');
+            });
+        }
+
+        function sendSummaryEmail() {
+            const email = state.parentEmail;
+            if (!email) {
+                alert('Por favor configura el email del padre/madre en ajustes.');
+                return;
+            }
+
+            const subject = encodeURIComponent(`Resumen de Español - ${state.studentName || 'Estudiante'} - ${new Date().toLocaleDateString('es-MX')}`);
+            const body = encodeURIComponent(document.getElementById('summaryContent').textContent);
+
+            window.open(`mailto:${email}?subject=${subject}&body=${body}`);
+        }
+
+        function closeSummary() {
+            document.getElementById('summaryModal').classList.remove('active');
+            state.currentSessionData = null;
+            switchTab('welcome');
+        }
+
+        // ============ SETTINGS ============
+        function openSettings() {
+            document.getElementById('apiKeyInput').value = state.apiKey;
+            document.getElementById('studentName').value = state.studentName;
+            document.getElementById('parentEmail').value = state.parentEmail || '';
+            document.getElementById('settingsModal').classList.add('active');
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.remove('active');
+        }
+
+        function saveSettings() {
+            state.apiKey = document.getElementById('apiKeyInput').value.trim();
+            state.studentName = document.getElementById('studentName').value.trim();
+            state.parentEmail = document.getElementById('parentEmail').value.trim();
+            saveState();
+            updateUI();
+            closeSettings();
+        }
+
+        // Close modals on outside click
+        document.getElementById('settingsModal').addEventListener('click', (e) => {
+            if (e.target.id === 'settingsModal') closeSettings();
+        });
+        document.getElementById('summaryModal').addEventListener('click', (e) => {
+            if (e.target.id === 'summaryModal') closeSummary();
+        });
+
+        // ============ MARKDOWN PARSER ============
+        const marked = {
+            parse: (text) => {
+                text = text.replace(/(\|.+\|[\r\n]+)+/g, (tableMatch) => {
+                    const rows = tableMatch.trim().split('\n').filter(r => r.trim());
+                    let html = '<table><tbody>';
+                    let isFirstRow = true;
+
+                    rows.forEach(row => {
+                        const cells = row.split('|').slice(1, -1);
+                        if (cells.every(c => c.trim().match(/^[-:]+$/))) return;
+
+                        const tag = isFirstRow ? 'th' : 'td';
+                        html += '<tr>';
+                        cells.forEach(cell => {
+                            html += `<${tag}>${cell.trim()}</${tag}>`;
+                        });
+                        html += '</tr>';
+                        isFirstRow = false;
+                    });
+
+                    html += '</tbody></table>';
+                    return html;
+                });
+
+                return text
+                    .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+                    .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+                    .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                    .replace(/^- (.*$)/gm, '<li>$1</li>')
+                    .replace(/(<li>.*<\/li>\s*)+/g, (match) => `<ul>${match}</ul>`)
+                    .replace(/\n\n+/g, '</p><p>')
+                    .replace(/\n/g, '<br>')
+                    .replace(/^(<p>)?/, '<p>')
+                    .replace(/(<\/p>)?$/, '</p>');
+            }
+        };
+
+        // ============ INITIALIZE ============
+        loadState();
+
+        if (!state.apiKey) {
+            setTimeout(() => {
+                if (confirm('¡Bienvenido! ¿Quieres configurar tu clave API ahora?')) {
+                    openSettings();
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
