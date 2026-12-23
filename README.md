@@ -1,6 +1,6 @@
 # Mi tutor de español
 
-Daily Spanish for someone who already understands and speaks it, and wants to read, write and spell it as well as they talk. About fifteen minutes a day: old mistakes and reviews first, then verb drill, one new skill, and a paragraph of your own. Every two sessions opens a chapter of a serial, *La ciudad que no mentía*.
+Daily Spanish for someone who already understands and speaks it, and wants to read, write and spell it as well as they talk. About fifteen minutes a day: old mistakes and reviews first, then verb drill, one new skill, and a paragraph of your own. Every two sessions opens a chapter of a serial, *La campana muda*.
 
 There is no server, account, API key or AI. Progress is saved in the browser you use it in and goes nowhere else.
 

@@ -21,7 +21,7 @@ In real Spanish its commonest job is **guessing about now**: *¿Quién **será**
     completa("Golpean la puerta. ¿Quién ___ (ser) a estas horas?", "será", "fut 3s"),
     completa("No contesta: ___ (estar) dormido, o fingiendo.", "estará", "fut 3s"),
     completa("Nadie ___ (poder) decir que no lo intentamos.", "podrá", "fut 3s"),
-    completa("Los dragones ___ (venir) cuando el Faro se apague.", "vendrán", "fut 3p"),
+    completa("Los olvidados ___ (venir) cuando suene la campana.", "vendrán", "fut 3p"),
     arregla("Mañana sabre la verdad y tu no estaras.", "Mañana sabré la verdad y tú no estarás."),
     dictado("Vendrán tres; volverá uno.")
   ],
@@ -44,7 +44,7 @@ Same stems as the future, with the endings **-ía, -ías, -ía, -íamos, -ían**
     completa("¿Me ___ (poder) usted soltar? Se me duerme el pie.", "podría", "cond 3s"),
     completa("Nosotros ___ (hacer) lo mismo por ti. Probablemente.", "haríamos", "cond 1p"),
     completa("Dijeron que nadie ___ (salir) herido.", "saldría", "cond 3s"),
-    completa("Sin alas, Lía ___ (ser) una niña más, y el mundo sería más aburrido.", "sería", "cond 3s"),
+    completa("Sin su megáfono, Lía ___ (ser) una niña más, y el teatro sería más aburrido.", "sería", "cond 3s"),
     completa("¿Tú qué ___ (decir) en mi lugar?", "dirías", "cond 2s"),
     completa("Mis enemigos ___ (dar) cualquier cosa por este cuaderno.", "darían", "cond 3p"),
     completa("Yo ___ (tener) más cuidado con esa sopa.", "tendría", "cond 1s"),

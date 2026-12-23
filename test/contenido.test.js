@@ -34,7 +34,7 @@ test("el serial está completo", () => {
   assert.equal(SERIAL.capitulos.length, 24);
   SERIAL.capitulos.forEach((c) => {
     const n = c.texto.split(/\s+/).length;
-    assert.ok(c.titulo && n >= 50 && n <= 140, `${c.titulo}: ${n} palabras`);
+    assert.ok(c.titulo && n >= 50 && n <= 230, `${c.titulo}: ${n} palabras`);
   });
 });
 

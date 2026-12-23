@@ -14,13 +14,13 @@ Good writing shows how one idea pushes the next. In speech *pero, porque, entonc
 *Sin embargo* starts a new sentence or follows a semicolon. *Aunque* lives inside one.`,
   preguntas: [
     completa("La capitana juró decir la verdad. ___ ___ (However), mintió. (dos palabras)", "Sin embargo"),
-    completa("___ (Although) tenía alas, le daban miedo las alturas.", "Aunque"),
+    completa("___ (Although) vivía en una torre, le daban miedo las alturas.", "Aunque"),
     completa("La puerta estaba cerrada; ___ ___ ___ (therefore), alguien tenía la llave. (tres palabras)", "por lo tanto"),
-    completa("Entrega el huevo; de lo ___ (otherwise), quemaremos el archivo.", "contrario"),
-    completa("Ceniza muerde y, ___ (besides), escupe humo.", "además"),
+    completa("Entrega el libro; de lo ___ (otherwise), quemaremos el archivo.", "contrario"),
+    completa("Ceniza muerde y, ___ (besides), guarda rencor.", "además"),
     completa("Yo confío en todos; mi hermano, en ___ (on the other hand), no confía ni en su sombra.", "cambio"),
     completa("___ (Since) nadie miraba, me llevé las dos llaves.", ["Como", "Ya que"]),
-    elige("El vuelo se canceló ___ una lluvia de ranas.", ["ya que", "debido a", "por eso"], "debido a", "Debido a + sustantivo."),
+    elige("La función se canceló ___ una lluvia de ranas.", ["ya que", "debido a", "por eso"], "debido a", "Debido a + sustantivo."),
     elige("Me traicionó una vez; ___, no habrá segunda.", ["por eso", "aunque", "en cambio"], "por eso"),
     elige("Parece un gato; ___, es otra cosa.", ["en realidad", "por lo tanto", "ya que"], "en realidad"),
     elige("No es valiente; ___, no entiende el peligro.", ["más bien", "así que", "además"], "más bien"),
@@ -44,12 +44,12 @@ The pair that proves it: *Lo hice **para** ti* (you receive it) / *Lo hice **por
   preguntas: [
     completa("Entraron ___ (por / para) la chimenea.", "por"),
     completa("Necesito una excusa ___ (por / para) mañana a las ocho.", "para"),
-    completa("Te cambio el huevo ___ (por / para) tu barco.", "por"),
-    completa("Esta jaula es ___ (por / para) alguien muy pequeño o muy flexible.", "para"),
+    completa("Te cambio el secreto ___ (por / para) tu barco.", "por"),
+    completa("Este túnel es ___ (por / para) alguien muy pequeño o muy flexible.", "para"),
     completa("Lo castigaron ___ (por / para) decir la verdad.", "por"),
     completa("Construyeron el muro ___ (por / para) que nadie saliera.", "para"),
     completa("Caminamos ___ (por / para) el bosque sin saber quién nos seguía.", "por"),
-    completa("Mañana salimos ___ (por / para) la isla, y no pienso volver sin él.", "para"),
+    completa("Mañana salimos ___ (por / para) el puerto, y no pienso volver sin él.", "para"),
     completa("Me mordió ___ (por / para) costumbre, creo.", "por"),
     elige("Mentí ___ salvarte la vida.", ["por", "para"], "para"),
     elige("Un pasillo tan largo no puede ser ___ nada bueno.", ["por", "para"], "para"),
@@ -65,7 +65,7 @@ tema({
   explica: `
 These hang one sentence inside another, so your writing can stop sounding like a list.
 
-- **que**: the all-purpose one. *La niña **que** volaba.* English can drop it (*the girl I saw*); Spanish never can: *la niña **que** vi*.
+- **que**: the all-purpose one. *La niña **que** cantaba.* English can drop it (*the girl I saw*); Spanish never can: *la niña **que** vi*.
 - **quien**: people, after a preposition. *El hombre con **quien** hablé.*
 - **lo que**: "what", the thing that. ***Lo que** dices es mentira.*
 - **donde**: places. *La torre **donde** nací.*
@@ -73,12 +73,12 @@ These hang one sentence inside another, so your writing can stop sounding like a
 
 None of these has an accent. No question, no mark.`,
   preguntas: [
-    completa("___ ___ (What) dijo el Faro no era verdad. (dos palabras)", "Lo que"),
-    completa("La niña ___ (that) vimos en el tejado tenía alas.", "que"),
+    completa("___ ___ (What) dijo la capitana no era verdad. (dos palabras)", "Lo que"),
+    completa("La niña ___ (that) vimos en la foto no tenía sombra.", "que"),
     completa("El hombre con ___ (whom) hablaste lleva muerto un año.", "quien"),
     completa("Esa es la torre ___ (where) guardan los nombres.", "donde"),
     completa("Una ciudad ___ (whose) leyes nadie recuerda.", "cuyas"),
-    completa("Un dragón ___ (whose) sombra tapaba el sol.", "cuya"),
+    completa("Un barco ___ (whose) sombra tapaba el sol.", "cuya"),
     completa("No entiendo ___ ___ (what) quieres. (dos palabras)", "lo que"),
     elige("La persona a ___ buscas soy yo.", ["que", "quien", "cual"], "quien"),
     elige("___ me asusta no es la oscuridad, sino el silencio.", ["Que", "Lo que", "Qué"], "Lo que"),

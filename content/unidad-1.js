@@ -24,7 +24,7 @@ It matters because it changes meaning. **Quemo** la carta = I burn it. **Quemó*
     elige("¿Cuál se dice con la fuerza al final?", ["libro", "libró", "libero"], "libró"),
     dictado("La centinela escapa por el tejado.")
   ],
-  escribe: "Inventa un nombre para un dragón y otro para su peor enemigo. Cuenta en tres frases por qué se odian. Luego subraya la sílaba fuerte de cada nombre.",
+  escribe: "Inventa un nombre para un ladrón y otro para su peor enemigo. Cuenta en tres frases por qué se odian. Luego subraya la sílaba fuerte de cada nombre.",
   revisa: ["Lee cada nombre en voz alta, gritándolo. ¿Subrayaste la sílaba que se alarga?"]
 });
 
@@ -81,7 +81,7 @@ This is why the whole imperfect is marked: ten**í**a, sab**í**a, viv**í**an. 
     completa("Con tilde o sin tilde: frio  → ___", "frío"),
     completa("Con tilde o sin tilde: oido  → ___", "oído"),
     arregla("El baul tenia una profecia dentro.", "El baúl tenía una profecía dentro."),
-    arregla("Todavia hacia frio en el pais de los dragones.", "Todavía hacía frío en el país de los dragones."),
+    arregla("Todavia hacia frio en el teatro vacio.", "Todavía hacía frío en el teatro vacío."),
     dictado("Había un baúl vacío en la bahía."),
     dictado("Lía oía ruidos en el aire frío.")
   ],
@@ -103,7 +103,7 @@ And **question words** are marked whenever there's a question inside, even a bur
 **ti** has no twin, so it never gets a mark.`,
   preguntas: [
     arregla("El no sabe que yo se la verdad.", "Él no sabe que yo sé la verdad."),
-    arregla("Tu mientes y tu dragon tambien.", "Tú mientes y tu dragón también."),
+    arregla("Tu mientes y tu gata tambien.", "Tú mientes y tu gata también."),
     arregla("¿Que quieres de mi?", "¿Qué quieres de mí?"),
     arregla("No se si el viene o se queda.", "No sé si él viene o se queda."),
     arregla("Si, claro que si.", "Sí, claro que sí."),
@@ -111,9 +111,9 @@ And **question words** are marked whenever there's a question inside, even a bur
     arregla("Esto es para ti, no para mi.", "Esto es para ti, no para mí."),
     elige("___ no confíes en nadie que sonría tanto.", ["Tu", "Tú"], "Tú"),
     elige("Nadie sabe ___ hay detrás de esa puerta.", ["que", "qué"], "qué", "Hay una pregunta escondida: ¿qué hay?"),
-    elige("Me dijeron ___ los dragones se extinguieron.", ["que", "qué"], "que", "Aquí no hay pregunta."),
+    elige("Me dijeron ___ esa puerta no existe.", ["que", "qué"], "que", "Aquí no hay pregunta."),
     elige("Quiero ___ tiempo y menos profecías.", ["mas", "más"], "más"),
-    elige("La Orden vino por ___.", ["ti", "tí"], "ti"),
+    elige("El coche negro vino por ___.", ["ti", "tí"], "ti"),
     dictado("Él sí sabe quién eres tú.")
   ],
   escribe: "Escribe una discusión entre dos personas que se acusan de lo mismo. Usa tú y tu, sé y se, y al menos dos preguntas.",
@@ -133,14 +133,14 @@ Your ear can't help here, because these sound the same or nearly. Your eye has t
 - **sino** (but rather) · **si no** (if not)`,
   preguntas: [
     completa("___ (There is) alguien debajo de la escalera.", "Hay"),
-    completa("No te sientes ___ (there): es el trono de la capitana.", "ahí"),
-    completa("___ (Let's see) si tu llave abre la jaula.", "A ver"),
+    completa("No te sientes ___ (there): es la silla de la capitana.", "ahí"),
+    completa("___ (Let's see) si tu llave abre el cajón trece.", "A ver"),
     completa("Debe ___ (to be / exist) otra salida.", "haber"),
     completa("¿Qué has ___ (done) con mi mapa?", "hecho"),
     completa("Si no te callas, te ___ (I throw) a los cocodrilos.", "echo"),
-    elige("Ojalá ___ alguien vivo en la isla.", ["halla", "haya", "allá"], "haya"),
-    elige("El que ___ el huevo se lo queda.", ["halla", "haya", "allá"], "halla"),
-    elige("No era una piedra, ___ un huevo.", ["sino", "si no"], "sino"),
+    elige("Ojalá ___ alguien vivo en el teatro.", ["halla", "haya", "allá"], "haya"),
+    elige("El que ___ la navaja se la queda.", ["halla", "haya", "allá"], "halla"),
+    elige("No era un fantasma, ___ mi hermano.", ["sino", "si no"], "sino"),
     elige("Corre: ___, nos alcanzan.", ["sino", "si no"], "si no"),
     elige("Saltaron la ___ y siguieron corriendo.", ["vaya", "valla"], "valla"),
     arregla("Haber si ay alguien hay.", "A ver si hay alguien ahí."),
@@ -161,8 +161,8 @@ In Mexican Spanish **b = v**, and **s = z = soft c**. The letters still follow p
 - **hue-** always has its silent h: **hue**so, **hue**vo, **hue**lla.
 - **j** holds the sound when the vowel changes: prote**g**er → prote**j**o; di**j**eron, tra**j**eron.`,
   preguntas: [
-    completa("Cada noche el dragón ___ (volar) sobre el puerto.", "volaba", "impf 3s"),
-    completa("Los guardias ___ (buscar) a la niña de las alas.", "buscaban", "impf 3p"),
+    completa("Cada noche una lechuza ___ (volar) sobre el puerto.", "volaba", "impf 3s"),
+    completa("Los guardias ___ (buscar) a un ladrón que nadie recordaba.", "buscaban", "impf 3p"),
     completa("Una voz, muchas ___.", "voces"),
     completa("Una luz, dos ___.", "luces"),
     completa("Ayer yo ___ (empezar) a sospechar.", "empecé", "pret 1s"),
@@ -173,7 +173,7 @@ In Mexican Spanish **b = v**, and **s = z = soft c**. The letters still follow p
     completa("El perro enterró un ___ (bone) que no era de perro.", "hueso"),
     elige("No ___ nadie en la torre.", ["avía", "había", "habia"], "había"),
     arregla("Los guardias digeron que no avía nadie.", "Los guardias dijeron que no había nadie."),
-    dictado("El huevo estaba lleno de voces."),
+    dictado("El teatro vacío estaba lleno de voces."),
     dictado("Hizo una huella en la arena.")
   ],
   escribe: "Alguien sigue unas huellas en la nieve y descubre que no son de animal. Cuéntalo en cuatro frases.",
