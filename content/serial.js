@@ -19,13 +19,13 @@ Me costó dos meses entender que no me estaba mintiendo.` },
 
 1899: la inauguración del muelle. Sombreros de copa, músicos, el alcalde en el centro. En un borde de la foto había un muchacho con gorra comiendo pan. Todo el mundo miraba al alcalde; él miraba a la cámara.
 
-1884: el incendio del Teatro Principal. Humo, cubos de agua y gente llorando. En el borde, el mismo muchacho con la misma gorra.
+1884: el incendio del Teatro Principal. Humo, baldes de agua y gente llorando. En el borde, el mismo muchacho con la misma gorra.
 
 1871: la placa más antigua del estudio. Un barco recién pintado. Y ahí estaba él otra vez.
 
 Intenté buscarle una explicación razonable: un abuelo, un padre y un hijo que hubieran heredado el mismo mal gusto para las gorras. Pero a los tres les faltaba el mismo diente.
 
-Me asomé a la ventana para tomar aire. En la acera de enfrente, bajo el farol, estaba el muchacho de la gorra comiendo pan. Levantó la mano y me saludó.
+Me asomé a la ventana para tomar aire. En la banqueta de enfrente, bajo el farol, estaba el muchacho de la gorra comiendo pan. Levantó la mano y me saludó.
 
 El pan era mi almuerzo.` },
     { titulo: "Tres platos", texto: `Esa noche, igual que todas las noches, mi madre puso tres platos en la mesa. Éramos dos.
@@ -68,13 +68,13 @@ MIRA EN TU BOLSILLO.` },
 
 Me explicó las reglas mientras se terminaba mi pan.
 
-—Primera: la gente nos mira sin vernos, como si fuéramos un perchero. Si te hablo, me ves; si te giras, me pierdes. Segunda: quien mira nuestro retrato se acuerda de nosotros, pero solo unas horas. Tercera: no crecemos. Llevo cincuenta y dos años teniendo trece. Cuarta: nosotros no olvidamos a nadie. Esa es la peor.
+—Primera: la gente nos mira sin vernos, como si fuéramos un perchero. Si te hablo, me ves; si te volteas, me pierdes. Segunda: quien mira nuestro retrato se acuerda de nosotros, pero solo unas horas. Tercera: no crecemos. Llevo cincuenta y dos años teniendo trece. Cuarta: nosotros no olvidamos a nadie. Esa es la peor.
 
 —¿Y los gatos?
 
 —A los gatos no hay quien los engañe.
 
-—Has dicho «nosotros». ¿Cuántos son? ¿Quién les hizo esto?
+—Dijiste «nosotros». ¿Cuántos son? ¿Quién les hizo esto?
 
 Miró el letrero del estudio y luego bajó la vista hacia mis dedos, manchados de plata.
 
@@ -142,7 +142,7 @@ Don Anselmo fue pasando los dedos por los sobres hasta dar con uno vacío.
 
 Los tres miramos el sobre vacío.
 
-En el frente solo ponía: *Septiembre. Empleado de la Compañía. Diecisiete años.*` },
+En el frente solo decía: *Septiembre. Empleado de la Compañía. Diecisiete años.*` },
     { titulo: "La oreja", texto: `Llegué a casa cuando empezaba a amanecer. La mesa seguía puesta con tres platos.
 
 Acerqué la vela al marco de la puerta. Junto a la raya más alta de la otra hilera había algo escrito a lápiz, en letra diminuta: *agosto*. Y no llevaba veinte años ahí; el grafito todavía brillaba.
@@ -176,7 +176,7 @@ Nadir me esperaba ya en el tejado.
 
 Nunca lo había visto hablar tan en serio, y eso me asustó más que la altura. Pero la gata ya nos sacaba tres casas de ventaja.
 
-La seguimos por encima de la ciudad dormida, sorteando chimeneas y tendederos, hasta el Teatro Principal, que llevaba casi cuarenta años clausurado. Ceniza se coló por un cristal roto y yo fui detrás.
+La seguimos por encima de la ciudad dormida, sorteando chimeneas y tendederos, hasta el Teatro Principal, que llevaba casi cuarenta años clausurado. Ceniza se coló por un vidrio roto y yo fui detrás.
 
 Dentro olía a terciopelo húmedo y a humo viejo. Los palcos estaban tomados por las palomas, pero al fondo, en el escenario, había luz.
 
@@ -185,7 +185,7 @@ Setenta personas dejaron de hablar y se volvieron hacia mí.
 —La función es a las diez —dijo una niña con un megáfono—. Llegas tarde. Otra vez.` },
     { titulo: "El teatro", texto: `Se llamaba Lía. Tenía diez años desde 1873 y era la directora.
 
-—No envejecemos, pero nos aburrimos una barbaridad —me explicó—. Estrenamos una obra cada semana. Llevamos casi dos mil. El público es siempre el mismo y ya cuesta mucho sorprenderlo.
+—No envejecemos, pero nos aburrimos muchísimo —me explicó—. Estrenamos una obra cada semana. Llevamos casi dos mil. El público es siempre el mismo y ya no se sorprende con nada.
 
 Reconocí a las gemelas, al juez, a la monja que se reía. Doña Pilar tejía en la segunda fila. Al verme me saludó con la mano, sin rencor, como si solo le hubiera roto un vaso. Habría preferido que me gritara.
 
@@ -195,7 +195,7 @@ Reconocí a las gemelas, al juez, a la monja que se reía. Doña Pilar tejía en
 
 Entonces vi a Ceniza. Cruzó el escenario con la cola tiesa, trepó por una escalera de mano y se acomodó en el hombro de un muchacho alto y flaco que remendaba el telón.
 
-Él le dio un beso en la nariz y se giró hacia mí. Llevaba hilo entre los dientes, manchas de tinta en los puños y las orejas más grandes que he visto nunca.
+Él le dio un beso en la nariz y se volteó hacia mí. Llevaba hilo entre los dientes, manchas de tinta en los puños y las orejas más grandes que he visto nunca.
 
 —Hola, Leo —dijo—. Es la cuarta vez que vienes.` },
     { titulo: "La cuarta vez", texto: `No lo recordé. En los cuentos la gente siempre recuerda al final, pero yo tenía delante a un desconocido que me miraba como si me hubiera enseñado a caminar.
@@ -214,14 +214,14 @@ Me costó recuperar el habla. Cuando pude, no me dirigí a él.
 
 —Tú lo sabías —le dije a Nadir—. Sabías que era mi hermano y no me dijiste nada.
 
-—Te lo he dicho tres veces —contestó Nadir—. Y las tres me has pegado.` },
+—Te lo he dicho tres veces —contestó Nadir—. Y las tres me pegaste.` },
     { titulo: "Tinta", texto: `—En cuanto cruces esa puerta me vas a olvidar —dijo Tomás—. La única copia de mi retrato la tiene ella.
 
 —Pues no salgo.
 
 —Eso mismo dijiste la segunda vez. Mamá estuvo buscándote toda la noche.
 
-Lía me acercó un tintero. Me remangué y escribí en el antebrazo, con mi mejor letra:
+Lía me acercó un tintero. Me arremangué y escribí en el antebrazo, con mi mejor letra:
 
 TIENES UN HERMANO. SE LLAMA TOMÁS. LO BORRASTE TÚ.
 
@@ -243,7 +243,7 @@ Me dolía muchísimo el pecho y no sabía por qué.
 Él no respondió. Con mucho cuidado, me subió la manga.` },
     { titulo: "Cómo se para un barco", texto: `Viernes. Nos quedaba un día.
 
-—La policía come en mesa de la capitana —dijo don Anselmo—. Y el libro está en su poder. ¿Cómo piensan parar un barco?
+—La policía come en la mesa de la capitana —dijo don Anselmo—. Y el libro está en su poder. ¿Cómo piensan parar un barco?
 
 En el muelle hay un letrero de azulejos, más antiguo que la Compañía, que todos los niños de Puerto Hondo aprenden a leer antes que su propio nombre: SI SUENA LA CAMPANA, NADIE ZARPA. Ni siquiera la capitana podía saltárselo, aunque nunca le había supuesto un problema. La campana llevaba cincuenta y dos años muda.
 
@@ -272,7 +272,7 @@ Lo miré.
 
 Me enseñó a silbar en la azotea. Ronca. Les tiene pánico a las polillas. Cuando tuve fiebre me leyó el registro de barcos durante tres noches, poniendo una voz distinta para cada navío. Se comió mi pastel de cumpleaños y le echó la culpa a la gata.
 
-Trece años enteros se me vinieron encima de golpe. Me fallaron las piernas y tuve que apoyarme en el suelo.
+Trece años enteros se me vinieron encima de golpe. Me fallaron las piernas y tuve que sentarme en el suelo.
 
 Cuando me levanté, Nadir ya no estaba. Lo encontré al final del pasillo, quieto ante una puerta abierta. Era un cuarto de niños con dos camas pequeñas y las sábanas recién cambiadas.
 
@@ -329,7 +329,7 @@ No reconocí la caligrafía.
 
 Nadir entró por la ventana con el libro de la Compañía bajo el brazo.
 
-—El vigilante se ha ido —anunció—. Dice que no entiende qué hacía cuidando una tienda vacía. ¿Dónde está el viejo?
+—El vigilante se fue —anunció—. Dice que no entiende qué hacía cuidando una tienda vacía. ¿Dónde está el viejo?
 
 —¿Qué viejo?
 
@@ -340,7 +340,7 @@ Después, muy despacio, se quitó la gorra y saludó a la silla.
 Nunca lo había visto quitarse la gorra.` },
     { titulo: "El norte", texto: `A las once y media entró el norte, que en Puerto Hondo es un viento y también un castigo.
 
-La torre de San Telmo tiene doscientos doce escalones y ninguna ventana con cristal. Subíamos empapados. Yo apretaba la navaja en una mano y en la otra llevaba una lámpara que amenazaba con apagarse a cada paso.
+La torre de San Telmo tiene doscientos doce escalones y ninguna ventana con vidrio. Subíamos empapados. Yo apretaba la navaja en una mano y en la otra llevaba una lámpara que amenazaba con apagarse a cada paso.
 
 —Mira mi foto —gritó Nadir—. Ya casi se cumplen las horas.
 
@@ -426,7 +426,7 @@ Y se sentó a su lado en las piedras hasta que dejó de temblar. No sabría deci
 
 Estela Ferrán bajó de la torre y entregó el libro en persona. Se lo dio al juez del cajón trece, que llevaba treinta años borrado y tenía muchas ganas de volver al trabajo.
 
-Nadir estornudó. Era su primer resfriado desde 1871 y fue presumiéndolo por medio puerto.
+Nadir estornudó. Era su primer catarro desde 1871 y fue presumiéndolo por medio puerto.
 
 Pero todo eso ocurrió después. Primero, aquella misma madrugada, mi madre puso tres platos en la mesa y no retiró ninguno. La puerta se abrió sin que nadie llamara, como siempre.
 
