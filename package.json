@@ -1,0 +1,10 @@
+{
+  "name": "spanish-tutor",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node tools/revisar.js",
+    "simulate": "node tools/simular.js"
+  }
+}
